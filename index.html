@@ -54,8 +54,10 @@
       position: sticky; top: 0; height: 100vh;
       padding: 56px 0 32px;
       display: flex; flex-direction: column;
-      overflow-y: auto;
+      overflow: hidden;            /* no scrollbar; moved by JS in sync with the page */
+      scrollbar-width: none;
     }
+    .sidebar::-webkit-scrollbar { display: none; }
     .photo {
       width: 184px; height: 184px; border-radius: 50%;
       background: var(--accent-soft); color: var(--accent);
@@ -77,18 +79,28 @@
     .details a { color: var(--muted); }
     .details a:hover { color: var(--accent); }
 
-    .side-nav { list-style: none; display: grid; gap: 2px; margin-bottom: 24px; }
+    .side-nav { list-style: none; display: grid; gap: 0; margin-bottom: 22px; }
     .side-nav a {
-      display: flex; align-items: center; gap: 12px;
-      color: var(--muted); font-size: .82rem; font-weight: 500;
-      text-transform: uppercase; letter-spacing: .1em; padding: 4px 0;
+      display: flex; align-items: center; gap: 10px;
+      color: var(--muted); font-size: .72rem; font-weight: 500;
+      text-transform: uppercase; letter-spacing: .1em; padding: 3px 0; line-height: 1.5;
     }
     .side-nav a::before {
-      content: ""; height: 1px; width: 24px; background: var(--muted);
+      content: ""; height: 1px; width: 16px; background: var(--muted);
       transition: width .2s, background .2s;
     }
     .side-nav a:hover, .side-nav a.active { color: var(--text); text-decoration: none; }
-    .side-nav a:hover::before, .side-nav a.active::before { width: 48px; background: var(--text); }
+    .side-nav a:hover::before, .side-nav a.active::before { width: 32px; background: var(--text); }
+
+    /* Shorter laptop screens: tighten the sidebar */
+    @media (min-width: 961px) and (max-height: 820px) {
+      .sidebar { padding-top: 36px; }
+      .photo { width: 150px; height: 150px; font-size: 2.6rem; margin-bottom: 18px; }
+      .role { margin-bottom: 12px; }
+      .intro { margin-bottom: 16px; }
+      .details { margin-bottom: 18px; }
+      .side-nav { margin-bottom: 18px; }
+    }
 
     .side-actions { margin-top: auto; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
     .btn {
@@ -348,10 +360,10 @@
           </ul>
           <div class="tags"><span class="tag">Angular</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">AWS</span><span class="tag">Capacitor</span><span class="tag">Git</span><span class="tag">Agile</span></div>
           <!-- Service letter: save it as documents/gtn-service-letter.pdf -->
-          <a class="btn" href="documents/gtn-service-letter.pdf" target="_blank" rel="noopener">
+          <!-- <a class="btn" href="documents/gtn-service-letter.pdf" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
             View service letter
-          </a>
+          </a> -->
         </div>
       </div>
     </section>
@@ -464,6 +476,44 @@
      Put screenshots in images/projects/ with the names below.
      ========================================================= */
   const projects = [
+        {
+      title: "PharmaCare: Multi-Tenant Pharmacy Management SaaS",
+      short: "Subscription-based pharmacy platform with POS billing, batch-level stock control and a super admin portal.",
+      role: "Full-stack developer · Product owner",
+      image: "images/projects/pharmcare.png",
+      description: "A SaaS platform that lets many pharmacies run their daily operations from one system, each in an isolated workspace. It is a full rebuild of a legacy PHP/SQLite application into React, Node.js and MySQL. Pharmacies start on a 7-day free trial and then subscribe by bank transfer. A platform admin verifies the uploaded payment slip before the paid plan is activated.",
+      features: [
+        "Multi-tenant architecture: every pharmacy's data is isolated, and the tenant is taken from the signed-in session, never from client input",
+        "Role-based access for platform admin, pharmacy owner (doctor) and cashier, with owners creating their own cashier accounts",
+        "Three subscription plans (Free Trial, Standard, Premium) with per-plan feature permissions and limits, enforced on the server as well as in the UI",
+        "Manual payment workflow: owners upload a bank slip, and the super admin approves or rejects it before access is activated",
+        "POS billing for medicines and lab investigations, with atomic stock deduction using FEFO (first-expired, first-out) batches",
+        "Inventory with expiry tracking, low-stock alerts, suppliers, purchase orders and a restock planner",
+        "Daily cash sheet, sales history, lab commission tracking, reports with CSV export, and printable invoices",
+        "Premium multi-branch support with centralised stock view and inter-branch stock transfers",
+        "Super admin portal to manage pharmacies, plans, prices, features, payments and audit logs",
+        "Deployed on shared cPanel hosting (Passenger) with MySQL, scheduled jobs and authenticated storage for payment slips"
+      ],
+      tech: ["React.js", "TypeScript", "Node.js", "Express", "MySQL", "Tailwind CSS", "JWT"],
+      live: "https://pharmcare.medicarecentre.net"
+    },
+        {
+      title: "EDelivery.lk: Multi-Tenant Delivery Management Platform",
+      short: "Tenant-aware delivery platform with an offline rider app and automated cloud deployments.",
+      role: "Full-stack & DevOps developer · Jan 2026 – Mar 2026",
+      image: "images/projects/edelivery.png",
+      description: "A delivery management platform where multiple businesses run their delivery operations in separate, tenant-aware workspaces. It supports riders, merchants and administrators, and includes an offline-capable rider app for areas with unreliable networks. Beyond the application itself, I set up the full cloud infrastructure and an automated deployment pipeline, so every release goes from a commit to production without manual steps.",
+      features: [
+        "Tenant-aware workflows for riders, merchants and administrators",
+        "Offline-capable rider PWA that keeps working on unreliable network connections",
+        "Separate staging and production environments on DigitalOcean, provisioned with Terraform and routed by environment-specific domains",
+        "GitHub Actions pipelines that publish versioned Docker images to GHCR and deploy them to DigitalOcean droplets over SSH",
+        "Production servers configured with Ansible, including automated nightly PostgreSQL backups to Cloudflare R2",
+        "Backend deployed with Docker Compose behind Nginx Proxy Manager, with deployment health checks and automatic cleanup of old images"
+      ],
+      tech: ["Docker", "Terraform", "GitHub Actions", "Ansible", "PostgreSQL", "DigitalOcean", "PWA", "Nginx"],
+      live: "https://edelivery.lk"
+    },
     {
       title: "MSRA: Medical Exam Prep Platform",
       short: "Exam preparation platform with separate user and admin portals and Stripe payments.",
@@ -496,6 +546,23 @@
       tech: ["Next.js", "TypeScript", "Tailwind CSS", "MongoDB"],
       live: "https://shilpa.org"
     },
+        {
+      title: "EventEase: Event Management & Ticket Booking Platform",
+      short: "Event platform with custom seat layouts, online seat selection and a Spring Boot microservices backend.",
+      role: "University project · Full-stack developer · Oct 2024 – Jan 2025",
+      image: "images/projects/eventease.png",
+      description: "A scalable event management system where organizers create events and design custom seat layouts, and attendees select seats and book tickets online. The backend is split into Spring Boot microservices, which keeps each part of the system maintainable and lets services scale independently. Built as a project at the University of Moratuwa.",
+      features: [
+        "Organizer tools to create events and configure custom seat layouts",
+        "Online seat selection and ticket booking for attendees",
+        "Microservices-based backend built with Spring Boot for scalability and maintainability",
+        "Efficient communication between services",
+        "Responsive React front end styled with Tailwind CSS",
+        "PostgreSQL for reliable storage of events, seats and bookings"
+      ],
+      tech: ["Spring Boot", "React.js", "PostgreSQL", "Tailwind CSS"],
+      code: "https://github.com/Shalikatkt"
+    },
     {
       title: "Candle Night: Event Ticketing & Food Ordering",
       short: "Ticket booking and food pre-orders for a Leo Club event.",
@@ -510,37 +577,37 @@
       ],
       tech: ["Next.js", "TypeScript", "Tailwind CSS", "MongoDB"],
       live: "https://celestia.uomleos.org"
-    },
-    {
-      title: "MERCon 2025 Conference Website",
-      short: "Official website of an international research conference.",
-      role: "Front-end developer · IEEE web team",
-      image: "images/projects/mercon.png",
-      description: "The official website for MERCon 2025, an international research conference. I focused on front-end development and keep the content and functionality up to date.",
-      features: [
-        "Responsive layout across devices",
-        "Accessible, clean UI",
-        "Ongoing content updates and maintenance"
-      ],
-      tech: ["HTML", "CSS", "JavaScript"],
-      live: "https://mercon.uom.lk"
-    },
-    {
-      title: "Airline Reservation System",
-      short: "Full airline booking system with a relational MySQL database.",
-      role: "University group project · Database module",
-      image: "images/projects/airline.png",
-      description: "A full-featured airline reservation system built as a group project for a university database module, with real-time flight and reservation data in a relational database.",
-      features: [
-        "Flight scheduling",
-        "Seat selection",
-        "Passenger management",
-        "Booking history",
-        "RESTful APIs with Node.js and Express"
-      ],
-      tech: ["React.js", "Node.js", "Express.js", "MySQL"],
-      code: "https://github.com/Shalikatkt"
     }
+    // {
+    //   title: "MERCon 2025 Conference Website",
+    //   short: "Official website of an international research conference.",
+    //   role: "Front-end developer · IEEE web team",
+    //   image: "images/projects/mercon.png",
+    //   description: "The official website for MERCon 2025, an international research conference. I focused on front-end development and keep the content and functionality up to date.",
+    //   features: [
+    //     "Responsive layout across devices",
+    //     "Accessible, clean UI",
+    //     "Ongoing content updates and maintenance"
+    //   ],
+    //   tech: ["HTML", "CSS", "JavaScript"],
+    //   live: "https://mercon.uom.lk"
+    // },
+    // {
+    //   title: "Airline Reservation System",
+    //   short: "Full airline booking system with a relational MySQL database.",
+    //   role: "University group project · Database module",
+    //   image: "images/projects/airline.png",
+    //   description: "A full-featured airline reservation system built as a group project for a university database module, with real-time flight and reservation data in a relational database.",
+    //   features: [
+    //     "Flight scheduling",
+    //     "Seat selection",
+    //     "Passenger management",
+    //     "Booking history",
+    //     "RESTful APIs with Node.js and Express"
+    //   ],
+    //   tech: ["React.js", "Node.js", "Express.js", "MySQL"],
+    //   code: "https://github.com/Shalikatkt"
+    // }
   ];
 
   const initials = t => t.split(":")[0].split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
@@ -639,6 +706,21 @@
     });
   }, { rootMargin: "-30% 0px -60% 0px" });
   document.querySelectorAll("main section").forEach(s => observer.observe(s));
+
+  /* Sidebar follows the page: if the sidebar is taller than the screen,
+     it scrolls 1:1 with the page until its bottom (CV button) is visible, then stays put. */
+  const sidebar = document.querySelector(".sidebar");
+  let ticking = false;
+  function syncSidebar() {
+    ticking = false;
+    if (getComputedStyle(sidebar).position !== "sticky") return; // mobile layout: normal flow
+    const overflow = sidebar.scrollHeight - sidebar.clientHeight;
+    sidebar.scrollTop = overflow > 0 ? Math.min(window.scrollY, overflow) : 0;
+  }
+  const requestSync = () => { if (!ticking) { ticking = true; requestAnimationFrame(syncSidebar); } };
+  window.addEventListener("scroll", requestSync, { passive: true });
+  window.addEventListener("resize", requestSync);
+  syncSidebar();
 
   /* Theme toggle */
   document.getElementById("year").textContent = new Date().getFullYear();
