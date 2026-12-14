@@ -499,7 +499,10 @@
      ========================================================= */
   const certificates = [
     { title: "Docker: Level 1", issuer: "KodeKloud Engineer", date: "Jul 2026", image: "images/certificates/docker.png" },
-    { title: "AI: Level 1", issuer: "KodeKloud Engineer", date: "Aug 2026", image: "images/certificates/ai.png" }
+    { title: "AI: Level 1", issuer: "KodeKloud Engineer", date: "Aug 2026", image: "images/certificates/ai.png" },
+    { title: "100 Days of Cloud (AWS)", issuer: "KodeKloud Engineer", date: "Dec 2026", image: "images/certificates/aws.png" },
+    { title: "Certified Kubernetes Application Developer (CKAD)", issuer: "Linux Foundation", date: "Ongoing" }
+
   ];
 
   /* =========================================================
@@ -670,8 +673,13 @@
       <div class="cert-info">
         <h3>${esc(c.title)}</h3>
         <span class="meta">${esc(c.issuer)} · ${esc(c.date)}</span><br />
-        <button class="cert-btn" data-i="${i}" aria-label="See certificate: ${esc(c.title)}">See certificate →</button>
-      </div>
+        ${c.image ? `
+            <button class="cert-btn"
+                data-i="${i}"
+                aria-label="See certificate: ${esc(c.title)}">
+                See certificate →
+            </button>
+        ` : ''}      </div>
     </div>`).join("");
 
   const viewer = document.getElementById("viewer");
