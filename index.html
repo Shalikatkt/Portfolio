@@ -455,7 +455,7 @@
 
   <div class="skill-group">
     <span class="label">Tools &amp; Cloud</span>
-    <div class="tags">
+    <div class="tFags">
       <span class="tag">Git</span>
       <span class="tag">AWS</span>
       <span class="tag">Capacitor</span>
@@ -511,9 +511,50 @@
      ========================================================= */
   const projects = [
         {
+          title: "CKDu Predictive Modeling & Root Cause Analysis Using Heterogeneous Data Fusion",
+          short:
+            "Research project integrating heterogeneous clinical, biochemical, trace-element, environmental, and occupational data to develop patient profiles and investigate CKDu risk factors.",
+          image: "images/projects/ckdu.png",
+          description:
+            "An ongoing research project focused on Chronic Kidney Disease of Unknown Etiology (CKDu) using heterogeneous data fusion and machine learning. The project integrates data from multiple studies and sources to develop comprehensive patient profiles, identify relationships between different health and environmental factors, and investigate potential risk factors associated with CKDu.",
+          features: [
+            "Integration of heterogeneous datasets containing clinical, biochemical, trace-element, environmental, and occupational information",
+
+            "Patient profiling by combining complementary information from multiple data sources",
+
+            "Data preprocessing and harmonization of datasets with different structures, formats, and feature representations",
+
+            "Data fusion techniques for combining information across multiple studies while handling missing and inconsistent data",
+
+            "Exploration of patient characteristics and potential patterns associated with CKDu",
+
+            "Development of machine learning models for CKDu prediction and risk analysis",
+
+            "Feature importance analysis to identify potentially influential factors",
+
+            "Model explainability using SHAP to interpret predictions and understand important features",
+
+            "Application of T-JEPA for learning meaningful representations from heterogeneous patient data",
+
+            "Comparison and analysis of machine learning approaches including Random Forest and XGBoost"
+          ],
+
+          tech: [
+            "Python",
+            "Machine Learning",
+            "Data Fusion",
+            "T-JEPA",
+            "Random Forest",
+            "XGBoost",
+            "SHAP"
+          ],
+
+          status: "Ongoing"
+        },
+        {
       title: "PharmaCare: Multi-Tenant Pharmacy Management SaaS",
       short: "Subscription-based pharmacy platform with POS billing, batch-level stock control and a super admin portal.",
-      role: "Full-stack developer · Product owner",
+      role: "Full-stack developer",
       image: "images/projects/pharmcare.png",
       description: "A SaaS platform that lets many pharmacies run their daily operations from one system, each in an isolated workspace. It is a full rebuild of a legacy PHP/SQLite application into React, Node.js and MySQL. Pharmacies start on a 7-day free trial and then subscribe by bank transfer. A platform admin verifies the uploaded payment slip before the paid plan is activated.",
       features: [
@@ -595,7 +636,7 @@
         "PostgreSQL for reliable storage of events, seats and bookings"
       ],
       tech: ["Spring Boot", "React.js", "PostgreSQL", "Tailwind CSS"],
-      code: "https://github.com/Shalikatkt"
+      code: "https://github.com/RahaviSiri/EventTicketting_Backend"
     },
     {
       title: "Candle Night: Event Ticketing & Food Ordering",
@@ -610,8 +651,8 @@
         "Order handling and event management"
       ],
       tech: ["Next.js", "TypeScript", "Tailwind CSS", "MongoDB"],
-      live: "https://celestia.uomleos.org"
-    }
+      //live: "https://celestia.uomleos.org"
+    },
     // {
     //   title: "MERCon 2025 Conference Website",
     //   short: "Official website of an international research conference.",
@@ -626,22 +667,22 @@
     //   tech: ["HTML", "CSS", "JavaScript"],
     //   live: "https://mercon.uom.lk"
     // },
-    // {
-    //   title: "Airline Reservation System",
-    //   short: "Full airline booking system with a relational MySQL database.",
-    //   role: "University group project · Database module",
-    //   image: "images/projects/airline.png",
-    //   description: "A full-featured airline reservation system built as a group project for a university database module, with real-time flight and reservation data in a relational database.",
-    //   features: [
-    //     "Flight scheduling",
-    //     "Seat selection",
-    //     "Passenger management",
-    //     "Booking history",
-    //     "RESTful APIs with Node.js and Express"
-    //   ],
-    //   tech: ["React.js", "Node.js", "Express.js", "MySQL"],
-    //   code: "https://github.com/Shalikatkt"
-    // }
+    {
+      title: "Airline Reservation System",
+      short: "Full airline booking system with a relational MySQL database.",
+      role: "University group project · Database module",
+      image: "images/projects/airline.png",
+      description: "A full-featured airline reservation system built as a group project for a university database module, with real-time flight and reservation data in a relational database.",
+      features: [
+        "Flight scheduling",
+        "Seat selection",
+        "Passenger management",
+        "Booking history",
+        "RESTful APIs with Node.js and Express"
+      ],
+      tech: ["React.js", "Node.js", "Express.js", "MySQL"],
+      code: "https://github.com/De-Silva-Madhushankha/Airline-Reservation-System"
+    }
   ];
 
   const initials = t => t.split(":")[0].split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
